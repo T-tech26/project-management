@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { z, type ZodType } from "zod";
+import { ValidationError } from "../lib/errors";
 
 export const validate = (schema: ZodType) => {
     return (req: Request, res: Response, next: NextFunction) => {
@@ -9,16 +10,10 @@ export const validate = (schema: ZodType) => {
         if(!result.success) {
             const errors = z.flattenError(result.error);
 
-            res.status(400).json({
-                "status": "error",
-                "code": "VALIDATION_ERROR",
-                "message": "Invalid request data",
-                "errors": {
-                    "formErrors": errors.formErrors,
-                    "fieldErrors": errors.fieldErrors,
-                }
-            })
-            return;
+            throw new ValidationError({
+                formErrors: errors.formErrors,
+                fieldErrors: errors.fieldErrors
+            });
         }
 
         req.body = result.data;
