@@ -23,6 +23,15 @@ export const errorHandler = (err: unknown, req: Request, res: Response, next: Ne
         return;
     }
 
+    if(typeof err === 'object' && err !== null && 'type' in err && err.type === 'entity.parse.failed') {
+        res.status(400).json({
+            status: 'error',
+            code: 'INVALID_JSON',
+            message: 'Invalid request body'
+        });
+        return;
+    }
+
     console.error(err);
     res.status(500).json({
         status: 'error',
