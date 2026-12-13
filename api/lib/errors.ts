@@ -25,7 +25,7 @@ export class NotFoundError extends AppError {
 export class ValidationError extends AppError {
     details: ValidationDetails;
 
-    constructor(details: ValidationDetails, message = 'Invalide request data') {
+    constructor(details: ValidationDetails, message = 'Invalid request data') {
         super(400, 'VALIDATION_ERROR', message);
         this.name = 'ValidationError';
         this.details = details
