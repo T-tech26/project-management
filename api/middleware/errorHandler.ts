@@ -32,6 +32,15 @@ export const errorHandler = (err: unknown, req: Request, res: Response, next: Ne
         return;
     }
 
+    if(typeof err === 'object' && err !== null && 'type' in err && err.type === 'entity.too.large') {
+        res.status(413).json({
+            status: 'error',
+            code: 'PAYLOAD_TOO_LARGE',
+            message: 'Request body too large'
+        });
+        return;
+    }
+
     console.error(err);
     res.status(500).json({
         status: 'error',
