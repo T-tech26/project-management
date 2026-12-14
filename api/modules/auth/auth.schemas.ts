@@ -11,7 +11,7 @@ export const signupSchema = z.object({
 
     password: z.string('Password must be a valid string.')
         .min(8, 'Password must be at least 8 characters.')
-        .max(128, 'Passwor must not exceed 128 character.')
+        .max(128, 'Password must not exceed 128 characters.')
 });
 
 export type SignupSchemaType = z.infer<typeof signupSchema>;
