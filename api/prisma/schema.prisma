@@ -54,6 +54,7 @@ model User {
   passwordHash  String
   assignedTasks Task[]
   memberships   Membership[]
+  sessions      Session[]
   createdAt     DateTime     @default(now())
   updatedAt     DateTime     @updatedAt
 }
@@ -78,4 +79,16 @@ model Membership {
   updatedAt   DateTime      @updatedAt
 
   @@unique([userId, workspaceId])
+}
+
+model Session {
+  id         String   @id @default(cuid())
+  tokenHash  String   @unique
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt  DateTime
+  lastSeenAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
 }
