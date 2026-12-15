@@ -22,6 +22,13 @@ export class NotFoundError extends AppError {
     }
 }
 
+export class ConflictError extends AppError {
+   constructor(message = 'An account with this email already exists') {
+        super(409, 'CONFLICT', message);
+        this.name = 'ConflictError';
+    }
+}
+
 export class ValidationError extends AppError {
     details: ValidationDetails;
 
