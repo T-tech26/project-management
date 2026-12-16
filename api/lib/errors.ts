@@ -29,6 +29,13 @@ export class ConflictError extends AppError {
     }
 }
 
+export class UnauthorizedError extends AppError {
+   constructor(message = 'Unauthorized user') {
+        super(401, 'UNAUTHORIZED', message);
+        this.name = 'UnauthorizedError';
+    }
+}
+
 export class ValidationError extends AppError {
     details: ValidationDetails;
 
