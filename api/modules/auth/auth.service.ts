@@ -35,7 +35,7 @@ export const registerUser = async (data: SignupSchemaType): Promise<UserReturnTy
         })
     } catch (error) {
         if(error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002'){
-            throw new ConflictError();
+            throw new ConflictError('An account with this email already exists');
         }
         throw error;
     }

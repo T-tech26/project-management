@@ -23,7 +23,7 @@ export class NotFoundError extends AppError {
 }
 
 export class ConflictError extends AppError {
-   constructor(message = 'An account with this email already exists') {
+   constructor(message = 'Resource already exists') {
         super(409, 'CONFLICT', message);
         this.name = 'ConflictError';
     }
