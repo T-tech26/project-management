@@ -14,3 +14,7 @@ export const login = async (req: Request, res: Response) => {
     res.cookie(COOKIE_NAME, token, { ...cookieOptions, expires: expiresAt });
     res.status(200).json({ status: 'success', data: user });
 }
+
+export const me = async (req: Request, res: Response) => {
+    res.json({ status: 'success', data: res.locals.user });
+}
