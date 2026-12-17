@@ -3,7 +3,7 @@ import type { LoginSchemaType, SignupSchemaType } from "./auth.schemas";
 import { hashPassword, verifyPassword } from "../../lib/password";
 import { Prisma } from "../../generated/prisma/client";
 import { ConflictError, UnauthorizedError } from "../../lib/errors";
-import { generateSessionToken } from "../../lib/session-token";
+import { generateSessionToken, hashSessionToken } from "../../lib/session-token";
 import { SESSION_LIFETIME_MS } from "../../lib/session";
 
 type UserReturnType = {
@@ -60,4 +60,8 @@ export const loginUser = async (data: LoginSchemaType) => {
     })
 
     return { token, expiresAt, user: { id: user.id, name: user.name }};
+}
+
+export const logoutUser = async (token: string) => {
+    await prisma.session.deleteMany({ where: { tokenHash: hashSessionToken(token) }});
 }
