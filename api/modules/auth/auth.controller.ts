@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { loginUser, registerUser } from "./auth.service";
+import { loginUser, logoutUser, registerUser } from "./auth.service";
 import type { LoginSchemaType, SignupSchemaType } from "./auth.schemas";
 import { COOKIE_NAME, cookieOptions } from "../../lib/session-cookie";
 
@@ -13,6 +13,17 @@ export const login = async (req: Request, res: Response) => {
 
     res.cookie(COOKIE_NAME, token, { ...cookieOptions, expires: expiresAt });
     res.status(200).json({ status: 'success', data: user });
+}
+
+export const logout = async (req: Request, res: Response) => {
+    const token: unknown = req.cookies?.[COOKIE_NAME];
+
+    if(typeof token === 'string' && token !== '') {
+        await logoutUser(token);
+    }
+
+    res.clearCookie(COOKIE_NAME, cookieOptions);
+    res.status(200).json({ status: 'success', data: null });
 }
 
 export const me = async (req: Request, res: Response) => {
