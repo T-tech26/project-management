@@ -4,6 +4,7 @@ import { hashPassword, verifyPassword } from "../../lib/password";
 import { Prisma } from "../../generated/prisma/client";
 import { ConflictError, UnauthorizedError } from "../../lib/errors";
 import { generateSessionToken } from "../../lib/session-token";
+import { SESSION_LIFETIME_MS } from "../../lib/session";
 
 type UserReturnType = {
     id: string,
@@ -11,9 +12,6 @@ type UserReturnType = {
     email: string,
     createdAt: Date
 }
-
-const SESSION_LIFETIME_MS = 5 * 24 * 60 * 60 * 1000; // 5 Days
-const SESSION_IDLE_TIMEOUT_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 export const registerUser = async (data: SignupSchemaType): Promise<UserReturnType> => {
     try {
