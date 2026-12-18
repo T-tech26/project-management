@@ -1,0 +1,3 @@
+import { requireEnv } from "./require-env";
+
+export const CLIENT_ORIGIN = requireEnv(process.env.CLIENT_ORIGIN, 'CLIENT_ORIGIN');

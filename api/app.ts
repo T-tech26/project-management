@@ -3,13 +3,16 @@ import { errorHandler } from "./middleware/errorHandler";
 import { authRouter } from "./modules/auth/auth.routes";
 import cookieParser from "cookie-parser";
 import cors from 'cors';
-import { requireEnv } from "./lib/require-env";
+import { CLIENT_ORIGIN } from "./lib/config";
+import { checkOrigin } from "./middleware/checkOrigin";
 
 const app: Express = express();
 
-app.use(cors({ origin: requireEnv(process.env.CLIENT_ORIGIN, 'CLIENT_ORIGIN'), credentials: true }));
+app.use(cors({ origin: CLIENT_ORIGIN, credentials: true }));
 
 app.use(express.json({ limit: '100kb' }));
+
+app.use(checkOrigin);
 
 app.use(cookieParser());
 
