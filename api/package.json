@@ -7,9 +7,10 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
-    "test_watch": "vitest",
+    "test:watch": "vitest",
     "dev": "tsx watch server.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:test:migrate": "dotenv run -f .env.test -- npx prisma migrate deploy"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.10",
