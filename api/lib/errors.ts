@@ -36,6 +36,13 @@ export class UnauthorizedError extends AppError {
     }
 }
 
+export class ForbiddenError extends AppError {
+   constructor(message = 'Forbidden') {
+        super(403, 'FORBIDDEN', message);
+        this.name = 'ForbiddenError';
+    }
+}
+
 export class ValidationError extends AppError {
     details: ValidationDetails;
 
