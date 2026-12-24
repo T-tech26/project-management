@@ -10,4 +10,7 @@ export const createWorkspaceSchema = z.object({
 
 export const addMemberSchema = z.object({
     email: emailSchema
-})
+});
+
+export type WorkspaceSchemaType = z.infer<typeof createWorkspaceSchema>;
+export type AddMemberSchemaType = z.infer<typeof addMemberSchema>;
