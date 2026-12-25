@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { validate } from "../../middleware/validate";
+import { requireAuth } from "../../middleware/requireAuth";
+import { createWorkspaceSchema } from "./workspace.schemas";
+import { create } from "./workspace.controller";
+
+export const workspaceRouter = Router();
+
+workspaceRouter.use(requireAuth);
+
+workspaceRouter.post('/', validate(createWorkspaceSchema), create);

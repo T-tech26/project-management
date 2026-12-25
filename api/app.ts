@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import cors from 'cors';
 import { CLIENT_ORIGIN } from "./lib/config";
 import { checkOrigin } from "./middleware/checkOrigin";
+import { workspaceRouter } from "./modules/workspaces/workspace.routes";
 
 const app: Express = express();
 
@@ -21,6 +22,7 @@ app.get("/health", (req: Request, res: Response) => {
 });
 
 app.use('/api/auth', authRouter);
+app.use('/api/workspaces', workspaceRouter);
 
 app.use(errorHandler);
 
