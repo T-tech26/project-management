@@ -19,3 +19,23 @@ export const createWorkspace = async (data: WorkspaceSchemaType, userId: string)
         }
     })
 }
+
+export const listUserWorkspaces = async (userId: string) => {
+    return await prisma.workspace.findMany({
+        where: { 
+            memberships: {
+                some: {
+                    userId: userId
+                }
+            }
+        },
+        select: {
+            id: true,
+            name: true,
+            createdAt: true
+        },
+        orderBy: {
+            createdAt: 'desc'
+        }
+    })
+}
