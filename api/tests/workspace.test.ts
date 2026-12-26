@@ -14,8 +14,8 @@ beforeEach(async () => {
     await prisma.workspace.deleteMany();
 });
 
-describe('POST /', () => {
-    test('Create workspace with valid name and return 201, with one workspace and one member with role as owner', async () => {
+describe('POST /api/workspaces', () => {
+    test('Creates a workspace with the user as its only owner', async () => {
         const { cookie } = await getCookieAndTokenValue();
 
         const response = await request(app)
@@ -36,7 +36,7 @@ describe('POST /', () => {
         expect(member?.role).toBe('owner');
     });
 
-    test('Create workspace with an invalid name and return 400, with no workspace', async () => {
+    test('Rejects a blank name and creates nothing', async () => {
         const { cookie } = await getCookieAndTokenValue();
 
         const response = await request(app)
@@ -57,7 +57,7 @@ describe('POST /', () => {
         expect(await prisma.workspace.count()).toBe(0);
     })
 
-    test('Create workspace with valid name, but no cookie(not logged in), return 401 with no workspace', async () => {
+    test('Rejects a logged-out user and creates nothing', async () => {
         const response = await request(app)
             .post(CREATE_WORKSPACE_ENDPOINT)
             .send({ name: 'New workspace' });
@@ -71,7 +71,7 @@ describe('POST /', () => {
         expect(await prisma.workspace.count()).toBe(0);
     })
 
-    test('Create workspace with a valid name, but with another user ID, return 201, but member should be logged in user', async () => {
+    test('Ignores a userId sent in the body', async () => {
         // First user
         const { cookie, userId } = await getCookieAndTokenValue();
         
@@ -81,7 +81,7 @@ describe('POST /', () => {
         // Create workspace with second user id
         const response = await request(app)
             .post(CREATE_WORKSPACE_ENDPOINT)
-            .send({ name: 'New workspace ', secondUserId })
+            .send({ name: 'New workspace', userId: secondUserId })
             .set('Cookie', cookie);
 
         const member = await prisma.membership.findFirst({
