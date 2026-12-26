@@ -4,9 +4,10 @@ import request from 'supertest';
 import app from "../app";
 import { SESSION_LIFETIME_MS } from "../lib/session";
 import { hashSessionToken } from "../lib/session-token";
-import { createTestUser, TEST_USER_EMAIL, TEST_USER_PASSWORD } from "./helpers";
+import { createTestUser } from "./helpers";
 import { COOKIE_NAME } from "../lib/session-cookie";
 import { getCookieValue } from "./cookie";
+import { FIRST_TEST_USER_EMAIL, FIRST_TEST_USER_PASSWORD } from "./test.constant";
 
 const LOGIN_API_URL='/api/auth/login';
 
@@ -17,13 +18,13 @@ beforeEach(async () => {
 describe('POST /login', () => {
 
     test('Create a user and login successfully', async () => {
-        await createTestUser();
+        await createTestUser('Tari', FIRST_TEST_USER_EMAIL, FIRST_TEST_USER_PASSWORD);
 
         const loginUser = await request.agent(app)
             .post(LOGIN_API_URL)
             .send({
-                email: TEST_USER_EMAIL,
-                password: TEST_USER_PASSWORD
+                email: FIRST_TEST_USER_EMAIL,
+                password: FIRST_TEST_USER_PASSWORD
             });
 
         const session = await prisma.session.findFirst({
@@ -58,19 +59,19 @@ describe('POST /login', () => {
     })
 
     test('Return 401 with identical bodies for an unknown email and a wrong password', async () => {
-        await createTestUser();
+        await createTestUser('Tari', FIRST_TEST_USER_EMAIL, FIRST_TEST_USER_PASSWORD);
 
         const wrongEmail = await request.agent(app)
             .post(LOGIN_API_URL)
             .send({
                 email: 'another_test@email.test',
-                password: TEST_USER_PASSWORD
+                password: FIRST_TEST_USER_PASSWORD
             });
 
         const wrongPassword = await request.agent(app)
             .post(LOGIN_API_URL)
             .send({
-                email: TEST_USER_EMAIL,
+                email: FIRST_TEST_USER_EMAIL,
                 password: '1111dddd1111'
             });
             

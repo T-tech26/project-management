@@ -1,12 +1,12 @@
 import { afterAll, beforeEach, describe, expect, test } from "vitest";
 import { prisma } from "../lib/prisma";
-import { TEST_USER_EMAIL } from "./helpers";
 import request from 'supertest';
 import app from "../app";
 import { getCookieAndTokenValue, getCookieValue } from "./cookie";
 import { hashSessionToken } from "../lib/session-token";
 import { SESSION_IDLE_TIMEOUT_MS, SESSION_LIFETIME_MS, TOUCH_MS } from "../lib/session";
 import { COOKIE_NAME } from "../lib/session-cookie";
+import { FIRST_TEST_USER_EMAIL } from "./test.constant";
 
 const ME_API_ENDPOINT='/api/auth/me';
 const LOGOUT_ENDPOINT = '/api/auth/logout';
@@ -30,7 +30,7 @@ describe('GET /me', () => {
 
         expect(user.status).toBe(200);
         expect(user.body.data).keys(['id', 'name', 'email']);
-        expect(user.body.data.email).toBe(TEST_USER_EMAIL);
+        expect(user.body.data.email).toBe(FIRST_TEST_USER_EMAIL);
     })
 
     test('Return 401 on api/auth/me endpoint when there is no cookie or made up cookie', async () => {

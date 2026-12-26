@@ -3,24 +3,22 @@ import app from '../app';
 
 const SIGNUP_API_URL='/api/auth/signup';
 const LOGIN_API_URL='/api/auth/login';
-export const TEST_USER_EMAIL='test@email.test';
-export const TEST_USER_PASSWORD='12345678';
 
-export const createTestUser = async () => {
+export const createTestUser = async (name: string, email: string, password: string) => {
     return await request(app)
         .post(SIGNUP_API_URL)
         .send({
-            name: 'Tari',
-            email: TEST_USER_EMAIL,
-            password: TEST_USER_PASSWORD
+            name: name,
+            email: email,
+            password: password
         });
 };
 
-export const loginTestUser = async () => {
+export const loginTestUser = async (email: string, password: string) => {
     return await request.agent(app)
         .post(LOGIN_API_URL)
         .send({
-            email: TEST_USER_EMAIL,
-            password: TEST_USER_PASSWORD
+            email: email,
+            password: password
         })
 }

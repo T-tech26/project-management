@@ -1,5 +1,6 @@
 import { COOKIE_NAME } from "../lib/session-cookie";
 import { createTestUser, loginTestUser } from "./helpers";
+import { FIRST_TEST_USER_EMAIL, FIRST_TEST_USER_PASSWORD } from "./test.constant";
 
 export const getCookieValue = (setCookie: string[] | undefined, name: string): string | undefined => {
     const cookie = setCookie?.find(entry => entry.startsWith(`${name}=`));
@@ -9,10 +10,14 @@ export const getCookieValue = (setCookie: string[] | undefined, name: string): s
     return nameAndValue.slice(nameAndValue.indexOf('=') + 1);
 }
 
-export const getCookieAndTokenValue = async () => {
-    await createTestUser();
+export const getCookieAndTokenValue = async (
+    name = 'Tari', 
+    email = FIRST_TEST_USER_EMAIL, 
+    password = FIRST_TEST_USER_PASSWORD
+) => {
+    await createTestUser(name, email, password);
 
-    const session = await loginTestUser();
+    const session = await loginTestUser(email, password);
 
     const cookie = session.headers['set-cookie'] as string[] | undefined;
 
@@ -22,5 +27,5 @@ export const getCookieAndTokenValue = async () => {
 
     if(!token) throw new Error('Cookie token missing');
 
-    return { cookie, token }
+    return { cookie, token, userId: session.body.data.id }
 }
