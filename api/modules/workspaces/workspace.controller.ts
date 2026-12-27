@@ -18,11 +18,11 @@ export const list = async (req: Request, res: Response) => {
     res.status(200).json({ status: 'success', data: workspaces });
 }
 
-export const getOne = async (req: Request, res: Response) => {
+export const getOne = async (req: Request<{ workspaceId: string}>, res: Response) => {
     const { id: userId } = res.locals.user;
     const { workspaceId } = req.params;
 
-    const workspace = await getWorkspace(workspaceId as string, userId);
+    const workspace = await getWorkspace(workspaceId, userId);
 
     res.status(200).json({ status: 'success', data: workspace });
 }
