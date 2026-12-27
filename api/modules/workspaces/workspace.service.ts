@@ -1,3 +1,4 @@
+import { NotFoundError } from "../../lib/errors";
 import { prisma } from "../../lib/prisma";
 import type { WorkspaceSchemaType } from "./workspace.schemas";
 
@@ -38,4 +39,22 @@ export const listUserWorkspaces = async (userId: string) => {
             createdAt: 'desc'
         }
     })
+}
+
+export const getWorkspace = async (id: string, userId: string) => {
+    const workspace = await prisma.workspace.findUnique({
+        where: {
+            id,
+            memberships: { some: { userId } }
+        },
+        select: {
+            id: true,
+            name: true,
+            createdAt: true
+        }
+    });
+
+    if(!workspace) throw new NotFoundError('No workspace found');
+
+    return workspace;
 }
