@@ -1,4 +1,4 @@
-import { NotFoundError } from "../../lib/errors";
+import { ForbiddenError, NotFoundError } from "../../lib/errors";
 import { prisma } from "../../lib/prisma";
 import type { WorkspaceSchemaType } from "./workspace.schemas";
 
@@ -57,4 +57,25 @@ export const getWorkspace = async (id: string, userId: string) => {
     if(!workspace) throw new NotFoundError('No workspace found');
 
     return workspace;
+}
+
+const requireOwner = async (id: string, userId: string) => {
+    const member = await prisma.membership.findUnique({
+        where: {
+            userId_workspaceId: { userId, workspaceId: id}
+        },
+        select: { role: true }
+    });
+
+    if(!member) throw new NotFoundError('No workspace found');
+
+    if(member.role !== 'owner') throw new ForbiddenError('Action forbidden');
+}
+
+export const deleteWorkspace = async (id: string, userId: string) => {
+    await requireOwner(id, userId);
+
+    await prisma.workspace.delete({
+        where: { id }
+    });
 }
