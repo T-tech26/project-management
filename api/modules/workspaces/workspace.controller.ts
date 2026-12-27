@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { createWorkspace, listUserWorkspaces } from "./workspace.service";
+import { createWorkspace, getWorkspace, listUserWorkspaces } from "./workspace.service";
 import type { WorkspaceSchemaType } from "./workspace.schemas";
 
 export const create = async (req: Request, res: Response) => {
@@ -16,4 +16,13 @@ export const list = async (req: Request, res: Response) => {
     const workspaces = await listUserWorkspaces(userId);
 
     res.status(200).json({ status: 'success', data: workspaces });
+}
+
+export const getOne = async (req: Request, res: Response) => {
+    const { id: userId } = res.locals.user;
+    const { workspaceId } = req.params;
+
+    const workspace = await getWorkspace(workspaceId as string, userId);
+
+    res.status(200).json({ status: 'success', data: workspace });
 }
