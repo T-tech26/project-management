@@ -103,3 +103,19 @@ export const addMember = async (data: AddMemberSchemaType, id: string, userId: s
         throw error;
     }
 }
+
+export const removeMember = async (id: string, userId: string, memberId: string) => {
+    try {
+        await requireOwner(id, userId);
+
+        if(userId === memberId) throw new ConflictError(`The owner of the workspace cannot be removed`);
+    
+        await prisma.membership.delete({
+            where: { userId_workspaceId: { userId: memberId, workspaceId: id }}
+        });
+    } catch (error) {
+        if(error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') throw new NotFoundError('Member with this Id not found');
+
+        throw error;
+    }
+}
