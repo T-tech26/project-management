@@ -1,6 +1,7 @@
-import { ForbiddenError, NotFoundError } from "../../lib/errors";
+import { Prisma } from "../../generated/prisma/client";
+import { ConflictError, ForbiddenError, NotFoundError } from "../../lib/errors";
 import { prisma } from "../../lib/prisma";
-import type { WorkspaceSchemaType } from "./workspace.schemas";
+import type { AddMemberSchemaType, WorkspaceSchemaType } from "./workspace.schemas";
 
 export const createWorkspace = async (data: WorkspaceSchemaType, userId: string) => {
     return await prisma.workspace.create({
@@ -78,4 +79,27 @@ export const deleteWorkspace = async (id: string, userId: string) => {
     await prisma.workspace.delete({
         where: { id }
     });
+}
+
+export const addMember = async (data: AddMemberSchemaType, id: string, userId: string) => {
+    try {
+        await requireOwner(id, userId);
+
+        const user = await prisma.user.findUnique({
+            where: { email: data.email },
+            select: { id: true }
+        });
+
+        if(!user) throw new NotFoundError('User not found');
+
+        return await prisma.membership.create({
+            data: { userId: user.id, workspaceId: id, role: 'member' },
+            select: { userId: true, role: true }
+        });
+    } catch (error) {
+        if(error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002'){
+            throw new ConflictError('A member with this email already exists');
+        }
+        throw error;
+    }
 }
