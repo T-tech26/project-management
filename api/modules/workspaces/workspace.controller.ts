@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { addMember, createWorkspace, deleteWorkspace, getWorkspace, listUserWorkspaces } from "./workspace.service";
+import { addMember, createWorkspace, deleteWorkspace, getWorkspace, listUserWorkspaces, removeMember } from "./workspace.service";
 import type { AddMemberSchemaType, WorkspaceSchemaType } from "./workspace.schemas";
 
 export const create = async (req: Request, res: Response) => {
@@ -45,3 +45,12 @@ export const add = async (req: Request<{ workspaceId: string}>, res: Response) =
 
     res.status(201).json({ status: 'success', data: member });
 } 
+
+export const removal = async (req: Request<{workspaceId: string, memberId: string}>, res: Response) => {
+    const { id: userId } = res.locals.user;
+    const { workspaceId, memberId } = req.params;
+
+    await removeMember(workspaceId, userId, memberId);
+
+    res.status(204).end();
+}
