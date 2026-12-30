@@ -10,7 +10,8 @@
     "test:watch": "vitest",
     "dev": "tsx watch server.ts",
     "typecheck": "tsc --noEmit",
-    "db:test:migrate": "dotenv run -f .env.test -- npx prisma migrate deploy"
+    "db:test:migrate": "dotenv run -f .env.test -- npx prisma migrate deploy",
+    "postinstall": "prisma generate"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.10",
