@@ -1,7 +1,7 @@
 import { afterAll, beforeEach, describe, expect, test } from "vitest";
-import { prisma } from "../lib/prisma";
+import { prisma } from "../lib/prisma.js";
 import request from 'supertest';
-import app from "../app";
+import app from "../app.js";
 
 const SIGNUP_API_URL='/api/auth/signup';
 

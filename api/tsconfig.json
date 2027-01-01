@@ -7,7 +7,7 @@
 
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "module": "ESNext",
+    "module": "nodenext",
     "target": "ES2023",
     "types": ["node"],
     "typeRoots": ["./node_modules/@types"],
@@ -43,6 +43,6 @@
 
     "esModuleInterop": true,
     "ignoreDeprecations": "6.0",
-    "moduleResolution": "bundler"
+    "moduleResolution": "nodenext"
   }
 }

@@ -1,13 +1,13 @@
 import { afterAll, beforeEach, describe, expect, test } from "vitest";
-import { prisma } from "../lib/prisma";
+import { prisma } from "../lib/prisma.js";
 import request from 'supertest';
-import app from "../app";
-import { SESSION_LIFETIME_MS } from "../lib/session";
-import { hashSessionToken } from "../lib/session-token";
-import { createTestUser } from "./helpers";
-import { COOKIE_NAME } from "../lib/session-cookie";
-import { getCookieValue } from "./cookie";
-import { FIRST_TEST_USER_EMAIL, FIRST_TEST_USER_PASSWORD } from "./test.constant";
+import app from "../app.js";
+import { SESSION_LIFETIME_MS } from "../lib/session.js";
+import { hashSessionToken } from "../lib/session-token.js";
+import { createTestUser } from "./helpers.js";
+import { COOKIE_NAME } from "../lib/session-cookie.js";
+import { getCookieValue } from "./cookie.js";
+import { FIRST_TEST_USER_EMAIL, FIRST_TEST_USER_PASSWORD } from "./test.constant.js";
 
 const LOGIN_API_URL='/api/auth/login';
 

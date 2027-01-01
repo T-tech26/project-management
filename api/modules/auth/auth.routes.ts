@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { validate } from "../../middleware/validate";
-import { loginSchema, signupSchema } from "./auth.schemas";
-import { login, logout, me, signup } from "./auth.controller";
-import { requireAuth } from "../../middleware/requireAuth";
+import { validate } from "../../middleware/validate.js";
+import { loginSchema, signupSchema } from "./auth.schemas.js";
+import { login, logout, me, signup } from "./auth.controller.js";
+import { requireAuth } from "../../middleware/requireAuth.js";
 
 export const authRouter = Router();
 

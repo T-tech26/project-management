@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { validate } from "../../middleware/validate";
-import { requireAuth } from "../../middleware/requireAuth";
-import { addMemberSchema, createWorkspaceSchema } from "./workspace.schemas";
-import { add, create, getOne, list, removal, remove } from "./workspace.controller";
+import { validate } from "../../middleware/validate.js";
+import { requireAuth } from "../../middleware/requireAuth.js";
+import { addMemberSchema, createWorkspaceSchema } from "./workspace.schemas.js";
+import { add, create, getOne, list, removal, remove } from "./workspace.controller.js";
 
 export const workspaceRouter = Router();
 

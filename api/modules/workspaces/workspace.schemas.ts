@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { emailSchema } from "../../lib/email-schema";
+import { emailSchema } from "../../lib/email-schema.js";
 
 export const createWorkspaceSchema = z.object({
     name: z.string('Name must be a valid string.')

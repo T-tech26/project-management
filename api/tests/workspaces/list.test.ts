@@ -1,9 +1,9 @@
 import request from "supertest";
 import { beforeEach, describe, test, expect, afterAll } from "vitest";
-import app from "../../app";
-import { prisma } from "../../lib/prisma";
-import { getCookieAndTokenValue } from "../cookie";
-import { SECOND_TEST_USER_EMAIL, SECOND_TEST_USER_PASSWORD } from "../test.constant";
+import app from "../../app.js";
+import { prisma } from "../../lib/prisma.js";
+import { getCookieAndTokenValue } from "../cookie.js";
+import { SECOND_TEST_USER_EMAIL, SECOND_TEST_USER_PASSWORD } from "../test.constant.js";
 
 const CREATE_WORKSPACE_ENDPOINT = '/api/workspaces/';
 const LIST_WORKSPACE_ENDPOINT = '/api/workspaces/';

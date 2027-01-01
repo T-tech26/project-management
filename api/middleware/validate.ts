@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { z, type ZodType } from "zod";
-import { ValidationError } from "../lib/errors";
+import { ValidationError } from "../lib/errors.js";
 
 export const validate = (schema: ZodType) => {
     return (req: Request, res: Response, next: NextFunction) => {

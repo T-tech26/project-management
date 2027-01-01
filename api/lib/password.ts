@@ -1,5 +1,5 @@
 import * as argon2 from 'argon2';
-import { AppError } from './errors';
+import { AppError } from './errors.js';
 
 export const hashPassword = async (password: string): Promise<string> => {
     return await argon2.hash(password, {

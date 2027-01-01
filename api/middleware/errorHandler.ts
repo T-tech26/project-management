@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import { AppError, ValidationError } from "../lib/errors";
+import { AppError, ValidationError } from "../lib/errors.js";
 
 export const errorHandler = (err: unknown, req: Request, res: Response, next: NextFunction) => {
     if(res.headersSent) { return next(err) }

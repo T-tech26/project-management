@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
-import { addMember, createWorkspace, deleteWorkspace, getWorkspace, listUserWorkspaces, removeMember } from "./workspace.service";
-import type { AddMemberSchemaType, WorkspaceSchemaType } from "./workspace.schemas";
+import { addMember, createWorkspace, deleteWorkspace, getWorkspace, listUserWorkspaces, removeMember } from "./workspace.service.js";
+import type { AddMemberSchemaType, WorkspaceSchemaType } from "./workspace.schemas.js";
 
 export const create = async (req: Request, res: Response) => {
     const { id: userId } = res.locals.user;

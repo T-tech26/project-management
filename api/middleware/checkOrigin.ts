@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
-import { ForbiddenError } from "../lib/errors";
-import { CLIENT_ORIGIN } from "../lib/config";
+import { ForbiddenError } from "../lib/errors.js";
+import { CLIENT_ORIGIN } from "../lib/config.js";
 
 const ALLOWED_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']); 
 

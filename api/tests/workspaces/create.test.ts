@@ -1,9 +1,9 @@
 import { afterAll, beforeEach, describe, expect, test } from "vitest";
-import { getCookieAndTokenValue } from "../cookie";
+import { getCookieAndTokenValue } from "../cookie.js";
 import request from "supertest";
-import app from "../../app";
-import { prisma } from "../../lib/prisma";
-import { SECOND_TEST_USER_EMAIL, SECOND_TEST_USER_PASSWORD } from "../test.constant";
+import app from "../../app.js";
+import { prisma } from "../../lib/prisma.js";
+import { SECOND_TEST_USER_EMAIL, SECOND_TEST_USER_PASSWORD } from "../test.constant.js";
 
 const CREATE_WORKSPACE_ENDPOINT = '/api/workspaces/';
 

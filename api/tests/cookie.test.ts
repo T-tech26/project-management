@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
-import { getCookieValue } from "./cookie";
-import { COOKIE_NAME } from "../lib/session-cookie";
+import { getCookieValue } from "./cookie.js";
+import { COOKIE_NAME } from "../lib/session-cookie.js";
 
 test('The cookie is present, return the cookie value', () => {
     const cookies = [

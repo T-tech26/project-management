@@ -1,11 +1,11 @@
 import express, { type Express, type Request, type Response } from "express";
-import { errorHandler } from "./middleware/errorHandler";
-import { authRouter } from "./modules/auth/auth.routes";
+import { errorHandler } from "./middleware/errorHandler.js";
+import { authRouter } from "./modules/auth/auth.routes.js";
 import cookieParser from "cookie-parser";
 import cors from 'cors';
-import { CLIENT_ORIGIN } from "./lib/config";
-import { checkOrigin } from "./middleware/checkOrigin";
-import { workspaceRouter } from "./modules/workspaces/workspace.routes";
+import { CLIENT_ORIGIN } from "./lib/config.js";
+import { checkOrigin } from "./middleware/checkOrigin.js";
+import { workspaceRouter } from "./modules/workspaces/workspace.routes.js";
 
 const app: Express = express();
 

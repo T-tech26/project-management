@@ -1,10 +1,10 @@
-import { prisma } from "../../lib/prisma";
-import type { LoginSchemaType, SignupSchemaType } from "./auth.schemas";
-import { hashPassword, verifyPassword } from "../../lib/password";
-import { Prisma } from "../../generated/prisma/client";
-import { ConflictError, UnauthorizedError } from "../../lib/errors";
-import { generateSessionToken, hashSessionToken } from "../../lib/session-token";
-import { SESSION_LIFETIME_MS } from "../../lib/session";
+import { prisma } from "../../lib/prisma.js";
+import type { LoginSchemaType, SignupSchemaType } from "./auth.schemas.js";
+import { hashPassword, verifyPassword } from "../../lib/password.js";
+import { Prisma } from "../../generated/prisma/client.js";
+import { ConflictError, UnauthorizedError } from "../../lib/errors.js";
+import { generateSessionToken, hashSessionToken } from "../../lib/session-token.js";
+import { SESSION_LIFETIME_MS } from "../../lib/session.js";
 
 type UserReturnType = {
     id: string,

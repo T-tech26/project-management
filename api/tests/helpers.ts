@@ -1,5 +1,5 @@
 import request from 'supertest';
-import app from '../app';
+import app from '../app.js';
 
 const SIGNUP_API_URL='/api/auth/signup';
 const LOGIN_API_URL='/api/auth/login';

@@ -1,9 +1,9 @@
 import type { NextFunction, Request, Response } from "express";
-import { COOKIE_NAME } from "../lib/session-cookie";
-import { UnauthorizedError } from "../lib/errors";
-import { prisma } from "../lib/prisma";
-import { hashSessionToken } from "../lib/session-token";
-import { SESSION_IDLE_TIMEOUT_MS, TOUCH_MS } from "../lib/session";
+import { COOKIE_NAME } from "../lib/session-cookie.js";
+import { UnauthorizedError } from "../lib/errors.js";
+import { prisma } from "../lib/prisma.js";
+import { hashSessionToken } from "../lib/session-token.js";
+import { SESSION_IDLE_TIMEOUT_MS, TOUCH_MS } from "../lib/session.js";
 
 export const requireAuth = async (req: Request, res: Response, next: NextFunction) => {
     const token: unknown = req.cookies?.[COOKIE_NAME];

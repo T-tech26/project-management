@@ -1,6 +1,6 @@
-import { COOKIE_NAME } from "../lib/session-cookie";
-import { createTestUser, loginTestUser } from "./helpers";
-import { FIRST_TEST_USER_EMAIL, FIRST_TEST_USER_PASSWORD } from "./test.constant";
+import { COOKIE_NAME } from "../lib/session-cookie.js";
+import { createTestUser, loginTestUser } from "./helpers.js";
+import { FIRST_TEST_USER_EMAIL, FIRST_TEST_USER_PASSWORD } from "./test.constant.js";
 
 export const getCookieValue = (setCookie: string[] | undefined, name: string): string | undefined => {
     const cookie = setCookie?.find(entry => entry.startsWith(`${name}=`));

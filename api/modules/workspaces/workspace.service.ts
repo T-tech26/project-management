@@ -1,7 +1,7 @@
-import { Prisma } from "../../generated/prisma/client";
-import { ConflictError, ForbiddenError, NotFoundError } from "../../lib/errors";
-import { prisma } from "../../lib/prisma";
-import type { AddMemberSchemaType, WorkspaceSchemaType } from "./workspace.schemas";
+import { Prisma } from "../../generated/prisma/client.js";
+import { ConflictError, ForbiddenError, NotFoundError } from "../../lib/errors.js";
+import { prisma } from "../../lib/prisma.js";
+import type { AddMemberSchemaType, WorkspaceSchemaType } from "./workspace.schemas.js";
 
 export const createWorkspace = async (data: WorkspaceSchemaType, userId: string) => {
     return await prisma.workspace.create({

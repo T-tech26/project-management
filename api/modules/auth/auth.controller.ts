@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
-import { loginUser, logoutUser, registerUser } from "./auth.service";
-import type { LoginSchemaType, SignupSchemaType } from "./auth.schemas";
-import { COOKIE_NAME, cookieOptions } from "../../lib/session-cookie";
+import { loginUser, logoutUser, registerUser } from "./auth.service.js";
+import type { LoginSchemaType, SignupSchemaType } from "./auth.schemas.js";
+import { COOKIE_NAME, cookieOptions } from "../../lib/session-cookie.js";
 
 export const signup = async (req: Request, res: Response) => {
     const user = await registerUser(req.body as SignupSchemaType);
